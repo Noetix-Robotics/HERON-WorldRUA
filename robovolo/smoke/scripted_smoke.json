@@ -1,0 +1,92 @@
+[
+ [
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nprint('instruction:', s['instruction'])\nprint('platform arms:', s.get('platform', {}).get('arms'), 'table', s.get('platform', {}).get('table_surface_z_m'))\nprint('steps used:', s['control_steps_used'], 'dt', s['control_dt_s'])\na = s['state']['right']\nprint('right grasp', [round(v, 4) for v in a['grasp_point']], 'tool', [round(v, 3) for v in a['tool_axis']],\n      'jaw', [round(v, 3) for v in a['jaw_axis']], 'base', [round(v, 4) for v in a['base_position']],\n      'gap', a['commanded_gap_mm'], a['possession'], 'fingers', a['gripper_pose_finger_links'])\nprint('left:', s['state']['left'])\nprint('calibration source', s['calibration_source'], 'check px', {k: round(v, 3) for k, v in s['calibration_check_px'].items()})\nprint('table z in geom:', geom.TABLE_Z, 'images', {c: obs.image(c).shape for c in ('cam_head', 'cam_front', 'cam_right_wrist')})"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\ns = obs.state()\nstart = s['state']['right']['grasp_point']\ntool, jaw = np.array([0.0, 0.0, -1.0]), np.array([0.0, 1.0, 0.0])\nc = np.array([0.45, 0.05, 0.15])\ntarget = {'target_points': [(c - 0.02 * jaw).tolist(), (c + 0.02 * jaw).tolist()], 'orientation_point': (c - 0.1 * tool).tolist()}\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ngroup = {'active_arms': 'right', 'left': None, 'right': target, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\nprint('check:', {k: v for k, v in robot.check(group).items() if k in ('ok', 'reason', 'total_steps')})\nresult = robot.execute(group)\nprint('execute:', result['outcome'], result['reason'], 'observation', result['observation_id'])\nprint('arrival:', (result.get('feedback') or {}).get('arrival'))\nnow = obs.state()['state']['right']\nprint('right grasp from', [round(v, 4) for v in start], 'to', [round(v, 4) for v in now['grasp_point']], 'target', c.tolist(),\n      'tool', [round(v, 3) for v in now['tool_axis']], 'jaw', [round(v, 3) for v in now['jaw_axis']])"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "keep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ns = obs.state()\nt = geom.target_from_state(s['state']['right'])\nleft = {'active_arms': 'left', 'left': t, 'right': None, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\nprint('left arm:', robot.check(left).get('reason'))\nwidth = {'active_arms': 'none', 'left': None, 'right': None, 'grippers': {'left': keep, 'right': {'command': 'width', 'width_mm': 40.0, 'when': 'after'}}, 'duration_s': 0.2}\nprint('width:', robot.check(width).get('reason'))\nlow = geom.translate_points(t, [0.0, 0.0, -0.2])\nprint('below the table:', robot.check({'active_arms': 'right', 'left': None, 'right': low, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}).get('reason'))"
+   }
+  ],
+  [
+   "submit_trajectory",
+   {
+    "memory": "Scripted smoke: right hand moved over the table, down 3 cm and closed.",
+    "groups": [
+     {
+      "active_arms": "right",
+      "left": null,
+      "right": {
+       "target_points": [
+        [
+         0.45,
+         0.03,
+         0.12
+        ],
+        [
+         0.45,
+         0.07,
+         0.12
+        ]
+       ],
+       "orientation_point": [
+        0.45,
+        0.05,
+        0.22
+       ],
+       "contact_constraint": null
+      },
+      "grippers": {
+       "left": {
+        "command": "keep",
+        "width_mm": null,
+        "when": "after"
+       },
+       "right": {
+        "command": "close",
+        "width_mm": null,
+        "when": "after"
+       }
+      },
+      "duration_s": 0.0
+     }
+    ]
+   }
+  ]
+ ],
+ [
+  [
+   "run_python",
+   {
+    "code": "a = obs.state()['state']['right']\nprint('after close: gap', a['commanded_gap_mm'], 'gripper', a['commanded_gripper'], 'grasp', [round(v, 4) for v in a['grasp_point']])"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\ns = obs.state()['state']['right']\nh, t, j = (np.array(s[k]) for k in ('home_grasp_point', 'home_tool_axis', 'home_jaw_axis'))\nopen_ = {'command': 'open', 'width_mm': None, 'when': 'before'}\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ng = {'active_arms': 'right', 'left': None, 'right': {'target_points': [(h - 0.02 * j).tolist(), (h + 0.02 * j).tolist()], 'orientation_point': (h - 0.1 * t).tolist()}, 'grippers': {'left': keep, 'right': open_}, 'duration_s': 0.0}\nr = robot.execute(g)\nprint('home:', r['outcome'], r['reason'], (r.get('feedback') or {}).get('arrival'))\nprint('gap now', obs.state()['state']['right']['commanded_gap_mm'])"
+   }
+  ],
+  [
+   "end_attempt",
+   {
+    "outcome": "abandoned",
+    "basis": "irrecoverable_state",
+    "reason": "Scripted smoke stand-in: its fixed moves are done and it has no perception to go on with the task.",
+    "recovery_attempts": [
+     "none: a scripted integration check of the RoboVoLo adapter, not an attempt at the task"
+    ]
+   }
+  ]
+ ]
+]

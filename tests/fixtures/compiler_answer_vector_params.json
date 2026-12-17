@@ -1,0 +1,98 @@
+{
+ "routine": {
+  "name": "incremental_reorientation",
+  "family": "reorient",
+  "scope": "action_family",
+  "when": {
+   "objects": [],
+   "actions": [
+    "reorient"
+   ],
+   "phase": "any"
+  },
+  "text": "Rotate the observed pose and translate along the vertical direction. When target.point is absent, rotate about each active grasp point and descend. Otherwise, rotate about target.point and rise. Preserve gripper commands.",
+  "params": {
+   "turn_deg": {
+    "default": -60.0,
+    "unit": "deg",
+    "low": -60.0,
+    "high": 60.0,
+    "tunable": true
+   },
+   "pivot_turn_deg": {
+    "default": 75.0,
+    "unit": "deg",
+    "low": -90.0,
+    "high": 90.0,
+    "tunable": true
+   },
+   "descent_m": {
+    "default": 0.004,
+    "unit": "m",
+    "low": 0.0,
+    "high": 0.006,
+    "tunable": true
+   },
+   "rise_m": {
+    "default": 0.2,
+    "unit": "m",
+    "low": 0.0,
+    "high": 0.3,
+    "tunable": true
+   },
+   "duration_s": {
+    "default": 1.0,
+    "unit": "s",
+    "low": 0.8,
+    "high": 3.0,
+    "tunable": true
+   },
+   "pivot_duration_s": {
+    "default": 1.2,
+    "unit": "s",
+    "low": 0.6,
+    "high": 3.0,
+    "tunable": true
+   },
+   "turn_axis": {
+    "default": [
+     0,
+     0,
+     1
+    ],
+    "unit": "ratio",
+    "low": -1.0,
+    "high": 1.0,
+    "tunable": true
+   },
+   "pivot_turn_axis": {
+    "default": [
+     0,
+     1,
+     0
+    ],
+    "unit": "ratio",
+    "low": -1.0,
+    "high": 1.0,
+    "tunable": true
+   },
+   "translation_axis": {
+    "default": [
+     0,
+     0,
+     1
+    ],
+    "unit": "ratio",
+    "low": -1.0,
+    "high": 1.0,
+    "tunable": true
+   }
+  },
+  "features": {
+   "pivot_available": "target.point is not null",
+   "pose_source": "obs.state()['state'][arm]",
+   "group_count": 1
+  },
+  "code": "def incremental_reorientation(obs, geom, target, *, arm=\"left\", turn_deg=-60.0, pivot_turn_deg=75.0, descent_m=0.004, rise_m=0.2, duration_s=1.0, pivot_duration_s=1.2, turn_axis=(0, 0, 1), pivot_turn_axis=(0, 1, 0), translation_axis=(0, 0, 1)):\n    import numpy as np\n    state = obs.state()['state']\n    if arm not in ('left', 'right', 'both'):\n        raise ValueError('Invalid arm')\n    arms = ('left', 'right') if arm == 'both' else (arm,)\n    measured = target.get('point') is not None\n    axis = np.asarray(pivot_turn_axis if measured else turn_axis, dtype=float)\n    translation = np.asarray(translation_axis, dtype=float)\n    if np.linalg.norm(axis) == 0 or np.linalg.norm(translation) == 0:\n        raise ValueError('Axes must be nonzero')\n    axis = axis / np.linalg.norm(axis)\n    translation = translation / np.linalg.norm(translation)\n    angle = pivot_turn_deg if measured else turn_deg\n    distance = rise_m if measured else -descent_m\n    duration = pivot_duration_s if measured else duration_s\n    if abs(distance) > 0.3 or not 0 <= duration <= 3:\n        raise ValueError('Parameter outside range')\n    group = {'active_arms': arm, 'left': None, 'right': None,\n             'grippers': {side: {'command': 'keep', 'when': 'before', 'width_mm': None}\n                          for side in ('left', 'right')},\n             'duration_s': duration}\n    for side in arms:\n        pose = geom.target_from_state(state[side])\n        pivot = np.asarray(target['point'] if measured else state[side]['grasp_point'], dtype=float)\n        pose = geom.rotate_points(pose, pivot, axis * np.deg2rad(angle))\n        pose = geom.translate_points(pose, translation * distance)\n        group[side] = {'target_points': np.asarray(pose['target_points']).tolist(),\n                       'orientation_point': np.asarray(pose['orientation_point']).tolist(),\n                       'contact_constraint': None}\n    return [group]"
+ }
+}

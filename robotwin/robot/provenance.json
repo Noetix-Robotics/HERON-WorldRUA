@@ -1,0 +1,67 @@
+{
+ "aloha_arm.urdf": {
+  "source": "/mnt/sqh/workspace/RPent/data/RoboTwin2/assets/embodiments/aloha-agilex/urdf/arx5_description_isaac.urdf",
+  "source_sha256": "097c59fb19a7b482249c6097df8319586ea7cfd268c015516f103b289a7e761a",
+  "change": "the fl_ chain (identical to fr_ from the base link on) extracted as one arm: fl_base_link -> base_link, fl_link1..8 -> link1..8, left_camera -> camera; joint names fl_joint1..8 -> joint1..8, left_camera_joint -> camera_joint; origins, axes and finger limits unchanged; arm joint limits {\"joint1\": [-10.0, 10.0], \"joint2\": [-10.0, 10.0], \"joint3\": [-10.0, 10.0], \"joint4\": [-10.0, 10.0], \"joint5\": [-10.0, 10.0], \"joint6\": [-3.14, 3.14]} (source: -10..10 for joints 1-6); mesh file names reduced to their base names (never loaded)"
+ },
+ "aloha_collision_spheres.json": {
+  "source": "aloha_hulls.json (the simulator's cooked collision hulls, probe 2026-11-14)",
+  "source_sha256": "5d6cdb9037d65257df2607e5aa239e948adc6b3c5dd6ea05af18d22f2449e3ea",
+  "method": "per link: surface samples every 2 mm of the convex hull; greedy set cover with spheres centred on a 4 mm interior grid, each reaching at most a few mm beyond the hull; radius + 1 mm",
+  "per_link": {
+   "base_link": {
+    "spheres": 7,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 14.4
+   },
+   "link1": {
+    "spheres": 7,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 11.6
+   },
+   "link2": {
+    "spheres": 18,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 17.9
+   },
+   "link3": {
+    "spheres": 24,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 19.8
+   },
+   "link4": {
+    "spheres": 10,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 13.9
+   },
+   "link5": {
+    "spheres": 7,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 11.9
+   },
+   "link6": {
+    "spheres": 20,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 11.0
+   },
+   "link7": {
+    "spheres": 12,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 10.8
+   },
+   "link8": {
+    "spheres": 11,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 11.1
+   },
+   "camera": {
+    "spheres": 5,
+    "uncovered_mm": -1.0,
+    "overshoot_mm": 11.9
+   }
+  }
+ },
+ "aloha_curobo.yml": {
+  "from": "aloha_arm.urdf and aloha_collision_spheres.json; self-collision pairs as RoboTwin's own curobo_left.yml for this robot, self-collision buffer -1 cm (as WorldRUA's X5A configuration); fingers locked at 45 mm; frame_bias 0"
+ }
+}

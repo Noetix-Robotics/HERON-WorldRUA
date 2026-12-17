@@ -1,0 +1,18 @@
+# Copyright 2026 Qoo Tech (Q0-Preview) and RPent-RSI contributors.
+# Licensed under the Apache License, Version 2.0; see third_party/LICENSE.Q0-Preview.Apache-2.0.
+# Derived from Q0-Preview XPolicyLab/policy/Q0_Preview/deploy.yml (the standard XPolicyLab fields).
+# Changes: action_type is joint; chunk is added; Q0-Preview's budget keys are left out.
+policy_name: WorldRUA_stub
+protocol: ws
+host: localhost
+port: null
+bench_name: null
+task_name: null
+ckpt_name: null
+env_cfg_type: null
+seed: null
+action_type: joint
+gpu_id: null
+eval_batch: false
+# Actions per get_action: copies of the observed joint state (both arms hold still).
+chunk: 25

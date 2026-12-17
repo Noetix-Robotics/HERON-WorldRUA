@@ -1,0 +1,55 @@
+# WorldRUA policy shell for RoboTwin 2.0 (XPolicyLab standard fields, then WorldRUA settings). The same settings as
+# robodojo/policy/deploy.yml except the platform fields and the run root; the same WORLDRUA_* environment variables
+# override (WORLDRUA_EPISODE_DIR, WORLDRUA_CODEX_HOME, WORLDRUA_CODEX_SCRIPT, WORLDRUA_CHECKPOINT_REVIEWER, ...).
+policy_name: WorldRUA
+protocol: ws
+host: localhost
+port: null
+bench_name: RoboTwin
+task_name: null
+ckpt_name: null
+env_cfg_type: arx_x5_pair
+# The RoboTwin robot this server drives (robotwin/policy/model.py BODIES): aloha-agilex (the leaderboard's) or
+# ARX-X5,ARX-X5,0.6 (null: the X5 pair). The runner robotwin/lab.py always names it.
+embodiment: null
+seed: null
+action_type: joint
+gpu_id: null
+eval_batch: false
+# Episode records: <run_root>/<uuid>/ (or exactly WORLDRUA_EPISODE_DIR; the runner robotwin/lab.py gives one).
+run_root: runs
+# The budget keys below and run_root follow Q0-Preview's deploy.yml (see third_party/NOTICE.md).
+# Budgets per episode (the control-step limit is RoboTwin's, sent by the environment driver).
+max_plans: 60
+wall_seconds: 5400
+turn_seconds: 900
+checkpoint_seconds: 60
+max_input_tokens: 25000000
+planner_module: worldrua.planner.agent   # worldrua.planner.smoke: scripted, no model calls
+model: gpt-6.2-astra
+reasoning_effort: high
+max_turn_retries: 2
+conversation_rounds: 12
+conversation_context_share: 0.6
+code_motion: true
+# A scripted stand-in for the model (worldrua/planner/scripted.py), for simulator checks without model calls.
+model_access: account
+api_base_url: https://www.astorieai.com/v1
+api_model: gpt-6.2-astra
+api_key_env: WORLDRUA_API_KEY
+api_key_file: null
+codex_script: null
+codex_home: null
+# The codex program the planner starts (WORLDRUA_CODEX_BIN overrides): codex 0.170.0, the version every recorded
+# run with this model used. The RoboDojo shell's install.sh fetches it from PyPI and checks its hash. The
+# planner's model catalog and feature switches are read from this program. A relative path is relative to
+# this folder.
+codex_bin: runtime/codex-0.170.0/bin/codex
+# The planner's Python (WORLDRUA_AGENT_PYTHON overrides): install.sh creates it from requirements-planner.txt.
+agent_python: runtime/planner-env/bin/python
+sandbox_python: null
+sandbox_memory_mib: 8192
+# Checkpoint reviewer between two groups: judge (local Qwen3-VL at judge_url, as on RoboDojo) or codex (low effort).
+checkpoint_reviewer: codex
+judge_url: http://127.0.0.1:8116
+checkpoint_effort: low

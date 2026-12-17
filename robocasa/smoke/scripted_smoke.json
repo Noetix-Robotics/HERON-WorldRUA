@@ -1,0 +1,61 @@
+[
+ [
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nprint('instruction:', s['instruction'])\nprint('platform:', s.get('platform', {}).get('name'), 'arms:', s.get('platform', {}).get('arms'))\nprint('steps used:', s['control_steps_used'], 'dt:', s['control_dt_s'])\na = s['state']['right']\nb = s['state']['base']\nprint('right grasp:', [round(v, 4) for v in a['grasp_point']], 'base_pos:', [round(v, 4) for v in a['base_position']])\nprint('mobile base:', b)\ndock = geom.dock_pose([2.0, 0.0, 0.9], [2.4, 0.0, 0.9], outward_normal=[0.0, -1.0], standoff_m=0.24)\nprint('dock_pose check:', dock)\nprint('images:', {c: obs.image(c).shape for c in ('cam_head', 'cam_front', 'cam_right_wrist')})"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\ns = obs.state()\na = s['state']['right']\nb0 = s['state']['base']\nstart_xy = list(b0['position_xy_m'])\nstart_yaw = float(b0['yaw_deg'])\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\nopen_before = {'command': 'open', 'width_mm': None, 'when': 'before'}\n# 1. Verify refusal of simultaneous arm + base group\nh, t, j = (np.array(a[k]) for k in ('home_grasp_point', 'home_tool_axis', 'home_jaw_axis'))\nhome_t = geom.pose_target(h, t, j)\nbad_simul = {'active_arms': 'right', 'left': None, 'right': home_t, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0, 'base': {'forward_m': -0.1}}\nchk_simul = robot.check(bad_simul)\nassert not chk_simul['ok'] and 'active_arms' in chk_simul['reason'], chk_simul\nprint('simul refused ok:', chk_simul['reason'])\n# 2. Back out 0.25 m, turn +35 deg, and raise vertical torso to 0.18 m\nmob1 = {'active_arms': 'none', 'left': None, 'right': None, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0, 'base': {'forward_m': -0.25, 'turn_deg': 35.0}, 'torso': {'height_m': 0.18}}\nprint('mob1 check:', robot.check(mob1))\nr1 = robot.execute(mob1)\nprint('mob1 exec:', r1['outcome'], r1['reason'], (r1.get('feedback') or {}).get('base_arrival'))\nassert r1['ok'], r1\nb1 = obs.state()['state']['base']\nassert abs(b1['torso_height_m'] - 0.18) < 0.015, b1\n# 3. Return mobile base and torso to exact initial station via world target_xy_m / target_yaw_deg\nmob2 = {'active_arms': 'none', 'left': None, 'right': None, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0, 'base': {'target_xy_m': start_xy, 'target_yaw_deg': start_yaw}, 'torso': {'height_m': 0.0}}\nr2 = robot.execute(mob2)\nprint('mob2 exec:', r2['outcome'], r2['reason'], (r2.get('feedback') or {}).get('base_arrival'))\nassert r2['ok'], r2\nb2 = obs.state()['state']['base']\nassert np.linalg.norm(np.array(b2['position_xy_m']) - np.array(start_xy)) < 0.025, (b2, start_xy)\n# 4. Execute 3D arm move + open gripper from restored station\na_now = obs.state()['state']['right']\nc = np.array(a_now['grasp_point'], float) + 0.04 * np.array(a_now['tool_axis'], float)\ntarget = geom.pose_target(c, a_now['tool_axis'], a_now['jaw_axis'])\nr3 = robot.execute({'active_arms': 'right', 'left': None, 'right': target, 'grippers': {'left': keep, 'right': open_before}, 'duration_s': 0.0})\nprint('arm exec:', r3['outcome'], r3['reason'], (r3.get('feedback') or {}).get('arrival'))\nassert r3['ok'], r3"
+   }
+  ],
+  [
+   "submit_trajectory",
+   {
+    "memory": "Scripted smoke: close gripper in place after verified mobile-base, torso and 3D arm motions.",
+    "groups": [
+     {
+      "active_arms": "none",
+      "left": null,
+      "right": null,
+      "grippers": {
+       "left": {
+        "command": "keep",
+        "width_mm": null,
+        "when": "after"
+       },
+       "right": {
+        "command": "close",
+        "width_mm": null,
+        "when": "after"
+       }
+      },
+      "duration_s": 0.1
+     }
+    ]
+   }
+  ]
+ ],
+ [
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\na = obs.state()['state']['right']\nprint('after close -> commanded_gap:', a['commanded_gap_mm'], 'measured_gap:', a.get('measured_gap_mm'), 'possession:', a['possession'])\nh, t, j = (np.array(a[k]) for k in ('home_grasp_point', 'home_tool_axis', 'home_jaw_axis'))\nopen_ = {'command': 'open', 'width_mm': None, 'when': 'before'}\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ng = {'active_arms': 'right', 'left': None, 'right': geom.pose_target(h, t, j), 'grippers': {'left': keep, 'right': open_}, 'duration_s': 0.0}\nr = robot.execute(g)\nprint('return home:', r['outcome'], r['reason'], (r.get('feedback') or {}).get('arrival'))\nassert r['ok'], r"
+   }
+  ],
+  [
+   "end_attempt",
+   {
+    "outcome": "abandoned",
+    "basis": "irrecoverable_state",
+    "reason": "Scripted smoke stand-in: verified RoboCasa 365 mobile-base SE(2) navigation, vertical torso elevation, stereo calibration, 3D arm arrival and gripper readings.",
+    "recovery_attempts": [
+     "none: scripted integration check of the RoboCasa 365 mobile manipulator adapter"
+    ]
+   }
+  ]
+ ]
+]

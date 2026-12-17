@@ -1,0 +1,61 @@
+[
+ [
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nprint('instruction:', s['instruction'])\nprint('platform:', s.get('platform', {}).get('name'), 'arms:', s.get('platform', {}).get('arms'))\nprint('steps used:', s['control_steps_used'], 'dt:', s['control_dt_s'])\na = s['state']['right']\nprint('right grasp:', [round(v, 4) for v in a['grasp_point']], 'tool:', [round(v, 3) for v in a['tool_axis']], 'jaw:', [round(v, 3) for v in a['jaw_axis']], 'base:', [round(v, 4) for v in a['base_position']])\nprint('gap:', a['commanded_gap_mm'], 'measured:', a.get('measured_gap_mm'), 'possession:', a['possession'])\nprint('left:', s['state']['left'])\nprint('calibration source:', s['calibration_source'], 'check px:', {k: (None if v is None else round(v, 4)) for k, v in s['calibration_check_px'].items()})\nprint('images:', {c: obs.image(c).shape for c in ('cam_head', 'cam_right_wrist')})"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\ns = obs.state()\na = s['state']['right']\nstart = np.array(a['grasp_point'], float)\ntool = np.array([0.0, 0.0, -1.0])\njaw = np.array([0.0, 1.0, 0.0])\nc = start + np.array([0.06, 0.04, -0.04])\ntarget = {'target_points': [(c - 0.02 * jaw).tolist(), (c + 0.02 * jaw).tolist()], 'orientation_point': (c - 0.10 * tool).tolist()}\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\nleft_bad = {'active_arms': 'left', 'left': target, 'right': None, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\nprint('left refused:', robot.check(left_bad).get('reason'))\nwidth_bad = {'active_arms': 'none', 'left': None, 'right': None, 'grippers': {'left': keep, 'right': {'command': 'width', 'width_mm': 40.0, 'when': 'after'}}, 'duration_s': 0.2}\nprint('width refused:', robot.check(width_bad).get('reason'))\ngroup = {'active_arms': 'right', 'left': None, 'right': target, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\nprint('check:', {k: v for k, v in robot.check(group).items() if k in ('ok', 'reason', 'total_steps')})\nres = robot.execute(group)\nprint('execute:', res['outcome'], res['reason'], (res.get('feedback') or {}).get('arrival'))\nnow = obs.state()['state']['right']\nprint('moved to:', [round(v, 4) for v in now['grasp_point']], 'target:', [round(v, 4) for v in c.tolist()])"
+   }
+  ],
+  [
+   "submit_trajectory",
+   {
+    "memory": "Scripted smoke: close gripper in place after verified 3D move.",
+    "groups": [
+     {
+      "active_arms": "none",
+      "left": null,
+      "right": null,
+      "grippers": {
+       "left": {
+        "command": "keep",
+        "width_mm": null,
+        "when": "after"
+       },
+       "right": {
+        "command": "close",
+        "width_mm": null,
+        "when": "after"
+       }
+      },
+      "duration_s": 0.1
+     }
+    ]
+   }
+  ]
+ ],
+ [
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\na = obs.state()['state']['right']\nprint('after close -> commanded_gap:', a['commanded_gap_mm'], 'measured_gap:', a.get('measured_gap_mm'), 'possession:', a['possession'])\nh, t, j = (np.array(a[k]) for k in ('home_grasp_point', 'home_tool_axis', 'home_jaw_axis'))\nopen_ = {'command': 'open', 'width_mm': None, 'when': 'before'}\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ng = {'active_arms': 'right', 'left': None, 'right': {'target_points': [(h - 0.02 * j).tolist(), (h + 0.02 * j).tolist()], 'orientation_point': (h - 0.1 * t).tolist()}, 'grippers': {'left': keep, 'right': open_}, 'duration_s': 0.0}\nr = robot.execute(g)\nprint('return home:', r['outcome'], r['reason'], (r.get('feedback') or {}).get('arrival'))\nprint('after open -> measured_gap:', obs.state()['state']['right'].get('measured_gap_mm'))"
+   }
+  ],
+  [
+   "end_attempt",
+   {
+    "outcome": "abandoned",
+    "basis": "irrecoverable_state",
+    "reason": "Scripted smoke stand-in: verified LIBERO-Pro MuJoCo kinematics, camera calibration, motion arrival, and gripper readings.",
+    "recovery_attempts": [
+     "none: scripted integration check of the LIBERO-Pro adapter"
+    ]
+   }
+  ]
+ ]
+]

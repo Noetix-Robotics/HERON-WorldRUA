@@ -1,0 +1,86 @@
+{
+ "free_open": {
+  "commanded_gap_mm": 88.8,
+  "possession": "empty",
+  "gap_mm": 88.8,
+  "shows": "probe: commanded open in free space"
+ },
+ "free_40mm": {
+  "commanded_gap_mm": 40.0,
+  "possession": "unknown",
+  "gap_mm": 40.0,
+  "shows": "probe: commanded 40 mm in free space"
+ },
+ "free_5mm": {
+  "commanded_gap_mm": 5.0,
+  "possession": "unknown",
+  "gap_mm": 5.0,
+  "shows": "probe: commanded 5 mm in free space"
+ },
+ "free_closed": {
+  "commanded_gap_mm": 0.0,
+  "possession": "empty",
+  "gap_mm": 0.8,
+  "shows": "probe: commanded closed in free space"
+ },
+ "closed_beside_object": {
+  "commanded_gap_mm": 0.0,
+  "possession": "empty",
+  "gap_mm": 0.8,
+  "shows": "closed beside a bottle: an empty grasp"
+ },
+ "holding_cup": {
+  "commanded_gap_mm": 0.0,
+  "possession": "holding",
+  "gap_mm": 59.05,
+  "shows": "closed on a cup about 59 mm wide"
+ },
+ "holding_doll": {
+  "commanded_gap_mm": 0.0,
+  "possession": "holding",
+  "gap_mm": 50.05,
+  "shows": "closed on a doll about 50 mm wide"
+ },
+ "width_matched": {
+  "commanded_gap_mm": 48.0,
+  "possession": "unknown",
+  "gap_mm": 48.0,
+  "shows": "width command equal to the object: nothing squeezed"
+ },
+ "still_opening": {
+  "commanded_gap_mm": 88.8,
+  "possession": "empty",
+  "gap_mm": 84.3,
+  "shows": "first frame after an open: fingers still opening"
+ },
+ "dark_background": {
+  "commanded_gap_mm": 88.8,
+  "possession": "unknown",
+  "gap_mm": null,
+  "shows": "open hand, one finger against a dark background"
+ },
+ "egg_off_centre": {
+  "commanded_gap_mm": 0.0,
+  "possession": "unknown",
+  "gap_mm": null,
+  "shows": "right hand closed with fingers at different displacements (56.8 and 36.3 mm): disagreeing fingers report unknown"
+ },
+ "egg_slipping": {
+  "commanded_gap_mm": 0.0,
+  "possession": "unknown",
+  "gap_mm": null,
+  "shows": "off-centre hold two lifts later: disagreeing fingers report unknown"
+ },
+ "one_finger_pushed": {
+  "commanded_gap_mm": 49.0,
+  "possession": "unknown",
+  "gap_mm": null,
+  "shows": "the same episode, hand commanded to 49 mm and resting on the basket: one finger at the command, the other pushed to the stop"
+ },
+ "open_one_finger_misread": {
+  "commanded_gap_mm": 88.8,
+  "possession": "unknown",
+  "gap_mm": null,
+  "shows": "put_bottles_into_dustbin at the home pose, hand open: finger A is misread at 66.8 mm against the dustbin"
+ }
+}

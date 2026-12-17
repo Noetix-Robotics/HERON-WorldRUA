@@ -1,0 +1,492 @@
+{
+  "source_observation_index": 36,
+  "instruction": "Place the four eggs from the basket into the egg holder, then close the lid.",
+  "state": {
+    "left": {
+      "grasp_point": [
+        -0.29957286915003756,
+        -0.20729987567387193,
+        0.9215000306075757
+      ],
+      "tool_axis": [
+        -0.0003020243274411971,
+        0.9999999543906514,
+        2.364039793648053e-08
+      ],
+      "jaw_axis": [
+        -0.9999999543906409,
+        -0.00030202432743786645,
+        -1.46063929199677e-07
+      ],
+      "gripper_pose_points": [
+        [
+          -0.27957287006222475,
+          -0.20729383518732317,
+          0.9215000335288542
+        ],
+        [
+          -0.31957286823785036,
+          -0.20730591616042068,
+          0.9215000276862971
+        ]
+      ],
+      "gripper_pose_finger_links": [
+        "link8",
+        "link7"
+      ],
+      "commanded_gripper": 1.0,
+      "flange_point": [
+        -0.2995290756225586,
+        -0.35229986906051636,
+        0.921500027179718
+      ],
+      "fingertip_center": [
+        -0.29957466557545925,
+        -0.19472987563981412,
+        0.9213599109050277
+      ],
+      "distal_pad_bbox_center": [
+        -0.29957240020308284,
+        -0.20222987526694655,
+        0.9200595907277246
+      ],
+      "commanded_gap_mm": 88.79999999999998,
+      "collision_gap_range_mm": [
+        88.79999999999998,
+        88.79999999999998
+      ],
+      "held_width_estimate_mm": null,
+      "measured_gap_mm": 88.8,
+      "gap_confidence": 0.282,
+      "fingers_at_command": true,
+      "possession": "empty",
+      "possession_basis": "hand open (fingers at 88.8 mm)",
+      "collision_geometry_source": "command and held-width estimate; not measured opening",
+      "gripper_state_semantics": "measured_gap_mm is the finger gap measured from this arm's wrist image (the robot's own finger geometry against the image); possession is holding (fingers stopped wider than commanded: something is squeezed), empty (fingers closed on nothing, or the hand open) or unknown (fingers not visible, or resting at the commanded width with nothing squeezed); commanded_* fields only echo the command",
+      "home_position_error_m": 0.0,
+      "home_orientation_error_deg": 0.0,
+      "near_home": true,
+      "home_grasp_point": [
+        -0.29957286915003756,
+        -0.20729987567387193,
+        0.9215000306075757
+      ],
+      "home_tool_axis": [
+        -0.0003020243274411971,
+        0.9999999543906514,
+        2.364039793648053e-08
+      ],
+      "home_jaw_axis": [
+        -0.9999999543906409,
+        -0.00030202432743786645,
+        -1.46063929199677e-07
+      ],
+      "base_position": [
+        -0.29999995636367344,
+        -0.45000001203427287,
+        0.7650000284716759
+      ]
+    },
+    "right": {
+      "grasp_point": [
+        0.20009026384688916,
+        -0.14500134139468826,
+        0.9300728518313931
+      ],
+      "tool_axis": [
+        -0.00010962072888309748,
+        0.002114084314302711,
+        -0.9999977593128937
+      ],
+      "jaw_axis": [
+        -0.9999999933615967,
+        -3.572959127629005e-05,
+        0.00010954543824398533
+      ],
+      "gripper_pose_points": [
+        [
+          0.2200902637141211,
+          -0.14500062680286274,
+          0.9300706609226282
+        ],
+        [
+          0.18009026397965722,
+          -0.14500205598651378,
+          0.930075042740158
+        ]
+      ],
+      "gripper_pose_finger_links": [
+        "link8",
+        "link7"
+      ],
+      "commanded_gripper": 0.6129629629629629,
+      "flange_point": [
+        0.2001061588525772,
+        -0.14530788362026215,
+        1.0750725269317627
+      ],
+      "fingertip_center": [
+        0.2000908908882828,
+        -0.14511488697018568,
+        0.9175025835516982
+      ],
+      "distal_pad_bbox_center": [
+        0.20009175920240857,
+        -0.1464310596959155,
+        0.9249998177553546
+      ],
+      "commanded_gap_mm": 46.99999999999999,
+      "collision_gap_range_mm": [
+        46.99999999999999,
+        46.99999999999999
+      ],
+      "held_width_estimate_mm": null,
+      "measured_gap_mm": 46.8,
+      "gap_confidence": 0.246,
+      "fingers_at_command": true,
+      "possession": "unknown",
+      "possession_basis": "fingers at the commanded 47 mm: nothing squeezed; an object up to about 48 mm could sit loosely between them",
+      "collision_geometry_source": "command and held-width estimate; not measured opening",
+      "gripper_state_semantics": "measured_gap_mm is the finger gap measured from this arm's wrist image (the robot's own finger geometry against the image); possession is holding (fingers stopped wider than commanded: something is squeezed), empty (fingers closed on nothing, or the hand open) or unknown (fingers not visible, or resting at the commanded width with nothing squeezed); commanded_* fields only echo the command",
+      "home_position_error_m": 0.27659227332161085,
+      "home_orientation_error_deg": 89.87887328722096,
+      "near_home": false,
+      "home_grasp_point": [
+        0.30042715469182035,
+        -0.20729987567387193,
+        0.9215000306075757
+      ],
+      "home_tool_axis": [
+        -0.0003020243274411971,
+        0.9999999543906514,
+        2.364039793648053e-08
+      ],
+      "home_jaw_axis": [
+        -0.9999999543906409,
+        -0.00030202432743786645,
+        -1.46063929199677e-07
+      ],
+      "base_position": [
+        0.3000000674781845,
+        -0.45000001203427287,
+        0.7650000284716759
+      ]
+    }
+  },
+  "calibration": {
+    "cam_head": {
+      "K": [
+        [
+          288.1325,
+          0.0,
+          320.0
+        ],
+        [
+          0.0,
+          288.1325,
+          240.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_to_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.8660254037844386,
+          -0.5,
+          -0.41
+        ],
+        [
+          0.0,
+          0.5,
+          0.8660254037844386,
+          1.308
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "convention": "USD/OpenGL: +X right, +Y up, -Z forward"
+    },
+    "cam_left_wrist": {
+      "K": [
+        [
+          397.0413,
+          0.0,
+          320.0
+        ],
+        [
+          0.0,
+          397.0413,
+          240.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_to_world": [
+        [
+          0.9999999543906409,
+          -0.0001511386526046927,
+          0.000261487711733705,
+          -0.2995547068066312
+        ],
+        [
+          0.00030202432743786645,
+          0.4999999566839369,
+          -0.8660253761278399,
+          -0.2674598741365025
+        ],
+        [
+          1.46063929199677e-07,
+          0.8660254156046281,
+          0.49999997952680936,
+          0.9724400291853688
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "convention": "USD/OpenGL: +X right, +Y up, -Z forward"
+    },
+    "cam_right_wrist": {
+      "K": [
+        [
+          397.0413,
+          0.0,
+          320.0
+        ],
+        [
+          0.0,
+          397.0413,
+          240.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_to_world": [
+        [
+          0.9999999933615967,
+          -8.555246747594872e-05,
+          7.718537453176293e-05,
+          0.200095050365745
+        ],
+        [
+          3.572959127629005e-05,
+          0.8670805101002442,
+          0.4981680316195496,
+          -0.09418863857408694
+        ],
+        [
+          -0.00010954543824398533,
+          -0.49816802555470757,
+          0.8670805074009686,
+          0.9903404086854294
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "convention": "USD/OpenGL: +X right, +Y up, -Z forward"
+    }
+  },
+  "calibration_source": {
+    "cam_head": "policy",
+    "cam_left_wrist": "policy",
+    "cam_right_wrist": "policy"
+  },
+  "calibration_check_px": {},
+  "home_check": {
+    "position_per_axis_m": 0.15,
+    "orientation_deg": 20,
+    "note": "Observed initial-pose check using benchmark default tolerances; task-specific completion and official result remain authoritative."
+  },
+  "control_steps_used": 36,
+  "control_steps_sent": 36,
+  "unacknowledged_actions": 0,
+  "control_step_limit": 700,
+  "control_steps_remaining": 664,
+  "control_time_remaining_s": 26.560000000000002,
+  "control_step_limit_source": "evaluator step limit (deploy.py)",
+  "sim_time_s": 1.44,
+  "control_dt_s": 0.04,
+  "execution_limits": {
+    "joint_speed_rad_s": 2.0,
+    "controller": "ramped",
+    "endpoint_ramp_s": 0.12,
+    "max_group_sim_seconds": 3.0,
+    "gripper_command_delta_per_step": 0.15,
+    "gripper_widen_delta_per_step": 0.3,
+    "gripper_settle_steps": 2,
+    "convergence": {
+      "arrived_mm": 3.0,
+      "arrived_deg": 3.0,
+      "cancel_beyond_mm": 5.0,
+      "cancel_beyond_deg": 5.0,
+      "stall_steps": 2,
+      "max_steps": 24
+    },
+    "gripper_close_settle_steps": 6,
+    "until_contact": {
+      "grasp_point_speed_m_s": 0.03,
+      "max_travel_m": 0.08,
+      "held_back_steps": 2
+    },
+    "timing_note": "One joint-speed cap: 2 rad/s, with 0.12 s startup and stopping ramps. Ramp time is included in the control-step budget. Positive duration_s may lengthen playback. No-op motion consumes zero steps."
+  },
+  "sim_time_source": "relative time from acknowledged action steps and supplied control frequency",
+  "last_execution": {
+    "group_index": 0,
+    "status": "complete",
+    "phase": "finished",
+    "executed_steps": 36,
+    "arrival": {
+      "right": {
+        "remaining_translation_world_m": [
+          -9.026384688914924e-05,
+          1.3413946882701033e-06,
+          -7.28518313930504e-05
+        ],
+        "position_error_mm": 0.11600323586977623,
+        "orientation_error_deg": 0.12130809098370719
+      }
+    },
+    "gripper_events": [
+      {
+        "arm": "right",
+        "when": "before",
+        "settle_steps": 6,
+        "commanded_gap_mm": 46.99999999999999,
+        "measured_gap_mm": 47.8,
+        "fingers_at_command": true,
+        "possession": "unknown",
+        "possession_basis": "fingers at the commanded 47 mm: nothing squeezed; an object up to about 48 mm could sit loosely between them",
+        "result": "reached the commanded 47 mm; nothing squeezed",
+        "feedback_semantics": "measured from the wrist image after the settle steps"
+      }
+    ],
+    "path_diagnostics": {
+      "right": {
+        "joint_travel_deg": [
+          19.28083855517244,
+          101.85837203577924,
+          99.95553597452701,
+          88.097166443226,
+          28.547347435926632,
+          18.252959971762238
+        ],
+        "max_joint_excursion_deg": 101.85837203577924,
+        "joint_displacement_rad": 2.9615249047344765,
+        "joint_path_length_rad": 3.079011755296884,
+        "min_joint_limit_margin_deg": 37.953548485555146,
+        "goal_joint_limit_margin_deg": 37.953548485555146,
+        "requested_displacement_m": 0.11848686588878467,
+        "requested_rotation_deg": 90.00000266237069,
+        "canonical_quaternion_dot": 0.7071067647579345,
+        "target_quaternion_sign_adjusted": false,
+        "path_rotation_deg": 90.03346781953441,
+        "rotation_budget_deg": 135.00000399355602,
+        "grasp_sweep_m": 0.0002397018534113794,
+        "samples": 43,
+        "route": "linear",
+        "rejection": null,
+        "candidate_index": 0,
+        "candidate_cost": 3.867817658715426,
+        "knots": 12,
+        "playback": {
+          "joint_travel_deg": [
+            19.27756069913306,
+            101.85837203577924,
+            99.95553597452701,
+            88.097166443226,
+            28.465628928608012,
+            18.249249754284993
+          ],
+          "max_joint_excursion_deg": 101.85837203577924,
+          "joint_displacement_rad": 2.9615249047344765,
+          "joint_path_length_rad": 3.077936179250687,
+          "min_joint_limit_margin_deg": 37.953548485555146,
+          "goal_joint_limit_margin_deg": 37.953548485555146,
+          "requested_displacement_m": 0.11848686588878467,
+          "requested_rotation_deg": 90.00000266237069,
+          "canonical_quaternion_dot": 0.7071067647579345,
+          "target_quaternion_sign_adjusted": false,
+          "path_rotation_deg": 90.02453744977063,
+          "rotation_budget_deg": 135.00000399355602,
+          "grasp_sweep_m": 0.00023880103677503166,
+          "samples": 50,
+          "rejection": null
+        }
+      }
+    },
+    "group_path_attempts": [
+      {
+        "candidates": {
+          "right": 0
+        },
+        "rejection": null
+      }
+    ],
+    "convergence": {
+      "steps": 0,
+      "stop": "arrived",
+      "errors": {
+        "right": {
+          "position_error_mm": 0.11600323586977623,
+          "orientation_error_deg": 0.12130809098370719
+        }
+      }
+    },
+    "sim_time_s": 1.44,
+    "plan_step_cost": {
+      "executed": 36,
+      "motion": 27,
+      "motion_added_by_duration_s": 0,
+      "waits": 0,
+      "convergence": 0,
+      "gripper_and_settling": 9
+    }
+  },
+  "delta_sim_time_s": 1.44,
+  "delta_wall_time_s": 65.90591707918793,
+  "delta_control_steps": 36,
+  "wall_seconds_remaining": 5333.911096866243,
+  "planning_rounds_remaining": 59,
+  "task_description": "(not part of this fixture)",
+  "state_notice": "Previous action plan finished; verify results from this fresh observation.",
+  "control_step_use": {
+    "motion": 27,
+    "motion_added_by_duration_s": 0,
+    "waits": 0,
+    "convergence": 0,
+    "gripper_and_settling": 9,
+    "in_interrupted_plans": 0
+  },
+  "observation_id": "obs_00001",
+  "run_id": "84cb5d3606c44996918cb0cc29ed1702",
+  "capture_unix_s": 1794292318.0572572,
+  "observation_kind": "plan"
+}

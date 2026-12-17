@@ -1,0 +1,104 @@
+[
+ [
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nprint('instruction:', s['instruction'])\np = s.get('platform') or {}\nprint('platform:', p.get('name'), '| table', p.get('table_surface_z_m'), p.get('table_surface_z_range_m'), 'guard', p.get('table_guard_z_m'), '| open gap', p.get('open_gap_mm'), '| images', p.get('image_size_px'))\nprint('steps used/limit:', s['control_steps_used'], s['control_step_limit'])\nfor arm in ('left', 'right'):\n    a = s['state'][arm]\n    print(arm, 'grasp', [round(v, 4) for v in a['grasp_point']], 'tool', [round(v, 3) for v in a['tool_axis']], 'jaw', [round(v, 3) for v in a['jaw_axis']], 'base', [round(v, 4) for v in a['base_position']])\n    print('   commanded gap', a['commanded_gap_mm'], 'measured gap', a.get('measured_gap_mm'), a['possession'], '|', a['possession_basis'])\nprint('calibration source', s['calibration_source'], 'check px', {k: round(v, 4) for k, v in s['calibration_check_px'].items()})\nprint('table z in geom:', geom.TABLE_Z, 'head image', obs.image('cam_head').shape, 'wrist image', obs.image('cam_left_wrist').shape)"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nstart = s['state']['left']['grasp_point']\ntarget = geom.translate_points(geom.target_from_state(s['state']['left']), [0.04, 0.06, -0.04])\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ngroup = {'active_arms': 'left', 'left': target, 'right': None, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\nprint('check:', {k: v for k, v in robot.check(group).items() if k in ('ok', 'reason', 'total_steps')})\nresult = robot.execute(group)\nprint('execute:', result['outcome'], result['reason'], 'observation', result['observation_id'])\nprint('arrival:', (result.get('feedback') or {}).get('arrival'))\nnow = obs.state()['state']['left']['grasp_point']\ngoal = [(a + b) / 2 for a, b in zip(*target['target_points'])]\nprint('left grasp from', [round(v, 4) for v in start], 'to', [round(v, 4) for v in now], 'goal', [round(v, 4) for v in goal],\n      'error mm', round(1000 * sum((a - b) ** 2 for a, b in zip(now, goal)) ** 0.5, 2))"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "keep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\ndef pointing_down(x, y, z):\n    return {'target_points': [[x + 0.02, y, z], [x - 0.02, y, z]], 'orientation_point': [x, y, z + 0.1], 'contact_constraint': None}\nfor z in (0.70, 0.74):\n    g = {'active_arms': 'right', 'left': None, 'right': pointing_down(0.25, 0.0, z), 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\n    r = robot.check(g)\n    print('right grasp point at z', z, '(fingertips at', round(z - 0.0126, 4), '): ok', r.get('ok'), '|', (r.get('reason') or '')[:220])\nback = {'target_points': [[0.286, -0.62, 1.03], [0.326, -0.62, 1.03]], 'orientation_point': [0.306, -0.52, 1.03], 'contact_constraint': None}\ng = {'active_arms': 'right', 'left': None, 'right': back, 'grippers': {'left': keep, 'right': keep}, 'duration_s': 0.0}\nr = robot.check(g)\nprint('right hand reaching back toward the rear right arm: ok', r.get('ok'), '|', (r.get('reason') or '')[:260])"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "g = {\"active_arms\": \"right\", \"left\": None, \"right\": {\"target_points\": [[0.28, -0.08, 0.9], [0.24, -0.08, 0.9]], \"orientation_point\": [0.26, -0.1507, 0.9707], \"contact_constraint\": None}, \"grippers\": {\"left\": {\"command\": \"keep\", \"width_mm\": None, \"when\": \"after\"}, \"right\": {\"command\": \"close\", \"width_mm\": None, \"when\": \"after\"}}, \"duration_s\": 0.0}\nr = robot.check(g)\nprint('dry run:', r.get('ok'), r.get('total_steps'), (r.get('reason') or '')[:200])"
+   }
+  ],
+  [
+   "submit_trajectory",
+   {
+    "memory": "Scripted smoke (Aloha-AgileX): right hand moved in, tool 45 degrees down, and closed on nothing.",
+    "groups": [
+     {
+      "active_arms": "right",
+      "left": null,
+      "right": {
+       "target_points": [
+        [
+         0.28,
+         -0.08,
+         0.9
+        ],
+        [
+         0.24,
+         -0.08,
+         0.9
+        ]
+       ],
+       "orientation_point": [
+        0.26,
+        -0.1507,
+        0.9707
+       ],
+       "contact_constraint": null
+      },
+      "grippers": {
+       "left": {
+        "command": "keep",
+        "width_mm": null,
+        "when": "after"
+       },
+       "right": {
+        "command": "close",
+        "width_mm": null,
+        "when": "after"
+       }
+      },
+      "duration_s": 0.0
+     }
+    ]
+   }
+  ]
+ ],
+ [
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nlast = s.get('last_execution') or {}\nprint('last execution status:', last.get('status'), 'reason:', last.get('reason'))\nprint('arrival:', last.get('arrival'))\nprint('gripper events:', [{k: e.get(k) for k in ('arm', 'when', 'commanded_gap_mm', 'measured_gap_mm', 'possession', 'result')} for e in (last.get('gripper_events') or [])])\nr = s['state']['right']\nprint('right grasp', [round(v, 4) for v in r['grasp_point']], 'commanded gap', r['commanded_gap_mm'], 'measured gap', r.get('measured_gap_mm'), 'possession', r['possession'], '|', r['possession_basis'])\nprint('steps used', s['control_steps_used'], 'of', s['control_step_limit'])"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\nhere = geom.target_from_state(s['state']['left'])\nfor width in (40.0, 'close', None):\n    command = ({'command': 'close', 'width_mm': None, 'when': 'after'} if width == 'close' else\n               {'command': 'width', 'width_mm': width, 'when': 'after'} if width else {'command': 'open', 'width_mm': None, 'when': 'after'})\n    g = {'active_arms': 'left', 'left': here, 'right': None, 'grippers': {'left': command, 'right': keep}, 'duration_s': 0.0}\n    result = robot.execute(g)\n    a = obs.state()['state']['left']\n    print('left', command['command'], width, '->', result['outcome'], '| commanded gap', round(a['commanded_gap_mm'], 1), 'measured gap', a.get('measured_gap_mm'), a['possession'], '|', a['possession_basis'])"
+   }
+  ],
+  [
+   "run_python",
+   {
+    "code": "s = obs.state()\ndef home(a):\n    st = s['state'][a]\n    p, t, j = st['home_grasp_point'], st['home_tool_axis'], st['home_jaw_axis']\n    return {'target_points': [[p[i] - 0.02 * j[i] for i in range(3)], [p[i] + 0.02 * j[i] for i in range(3)]],\n            'orientation_point': [p[i] - 0.1 * t[i] for i in range(3)], 'contact_constraint': None}\ng = {'active_arms': 'both', 'left': home('left'), 'right': home('right'),\n     'grippers': {'left': {'command': 'keep', 'width_mm': None, 'when': 'after'}, 'right': {'command': 'open', 'width_mm': None, 'when': 'before'}},\n     'duration_s': 0.0}\nresult = robot.execute(g)\nprint('home:', result['outcome'], result['reason'])\nprint('arrival:', (result.get('feedback') or {}).get('arrival'))\nnow = obs.state()['state']\nfor a in ('left', 'right'):\n    err = sum((x - y) ** 2 for x, y in zip(now[a]['grasp_point'], s['state'][a]['home_grasp_point'])) ** 0.5\n    print(a, 'home error mm', round(1000 * err, 2), 'measured gap', now[a].get('measured_gap_mm'), now[a]['possession'])"
+   }
+  ],
+  [
+   "end_attempt",
+   {
+    "outcome": "abandoned",
+    "basis": "irrecoverable_state",
+    "reason": "Scripted smoke stand-in: its fixed moves are done and it has no perception to go on with the task.",
+    "recovery_attempts": [
+     "none: a scripted integration check of the RoboTwin Aloha-AgileX adapter, not an attempt at the task"
+    ]
+   }
+  ]
+ ]
+]

@@ -1,0 +1,23 @@
+{
+ "franka_robotiq.urdf": {
+  "arm_source": "cuRobo v2 fork (RoboDojo third_party/curobo) content/assets/robot/franka_description/franka_panda.urdf",
+  "arm_source_sha256": "8f4d6768e7587ca6bbc1356007af48f26b91faa82025d21d2cadc9b22a1c4802",
+  "change": "kinematics only (inertial stand-ins, no meshes); joints panda_joint1..7 and panda_joint8 as in the source; limits equal to the simulated arm's joint_pos_limits (RoboLab DROID robot, probe 2026-11-13); the Franka hand replaced by the Robotiq 2F-85: robotiq_base_link fixed on panda_link8 at z 0.018174 m, rotated so that its x axis is panda_link8's z (measured from the simulated robot: link poses of panda_link8 and the Robotiq base link); two prismatic finger slides stand for the Robotiq linkage (inner pad faces at +-(s + 0.0004) m along y)",
+  "check": "forward kinematics of panda_link4, panda_link8 and the Robotiq base link equal the simulated arm's within 0.005 mm / 0.0001 deg at nine joint configurations (home and eight random offsets of up to 0.35 rad)"
+ },
+ "collision_spheres.json": {
+  "arm_source": "cuRobo franka.yml kinematics.collision_spheres (panda_link0..7; panda_link0's on base_link, the URDF root)",
+  "arm_source_sha256": "91d48371b9cd2358b0b5594bb5e93d7abbd05af436b2c28d05c41b5667e65e55",
+  "gripper": "spheres fitted by hand to the robot's own gripper meshes measured in the Robotiq base link frame (probe 2026-11-13): body x -0.004..0.090 m, |y| <= 0.042, |z| <= 0.038; outer knuckles x 0.045..0.065, |y| 0.023..0.068; inner fingers with pads x 0.092..0.149, 0..0.031 m outward of the pad face, |z| <= 0.0135; adapter between panda_link8 and the gripper x -0.018..0 (radius 0.0375)"
+ },
+ "curobo.yml": {
+  "source": "cuRobo franka.yml (self-collision rules and buffers of the arm links) with the URDF and spheres above; finger slides locked open; retract configuration = RoboLab's DROID home (0, -pi/5, 0, -4pi/5, 0, 3pi/5, 0)"
+ },
+ "gripper": {
+  "pads": "fingertip pad meshes x 0.112..0.150 m in the Robotiq base link frame, |y| 0.0415..0.061, |z| <= 0.011 (open); grasp point = pad centre x 0.1311; inner faces 85.0 mm apart open",
+  "closing": "fully closed (finger joint pi/4) the inner fingers move 0.0416 m inward and 0.0136 m along x (link poses of the simulated robot)",
+  "sides": "left_inner_finger on +y (p1), right_inner_finger on -y (p0)",
+  "wrist_camera": "RoboLab droid.py wrist_cam offset (0.011, -0.031, -0.074) m, rotation (-0.420, 0.570, 0.576, -0.409) wxyz in the OpenGL convention, on the Robotiq base link; matches the simulated sensor pose within 0.3 mrad",
+  "table": "table fixture top plane z = 0.0030 m (world bounding box of the scene table; the same fixture at z offset -0.3470 in all 123 RoboVoLo scenes)"
+ }
+}

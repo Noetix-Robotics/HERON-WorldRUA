@@ -1,0 +1,21 @@
+[
+ [
+  [
+   "run_python",
+   {
+    "code": "import numpy as np\nkeep = {'command': 'keep', 'width_mm': None, 'when': 'after'}\nclose30 = {'command': 'close', 'width_mm': None, 'when': 'after', 'held_width_mm': 30.0}\nopen_after = {'command': 'open', 'width_mm': None, 'when': 'after'}\ndef grp(target, cmd=keep, wait=0.0):\n    return {'active_arms': 'right' if target else 'none', 'left': None, 'right': target,\n            'grippers': {'left': keep, 'right': cmd}, 'duration_s': wait}\ndef pose(c, jaw=(1.0, 0.0, 0.0)):\n    c, jaw, tool = np.asarray(c, float), np.asarray(jaw, float) / np.linalg.norm(jaw), np.array([0, 0, -1.0])\n    return {'target_points': [(c - 0.02 * jaw).tolist(), (c + 0.02 * jaw).tolist()], 'orientation_point': (c - 0.1 * tool).tolist()}\ndef show(tag, r=None):\n    s = obs.state()['state']['right']\n    print(tag, '| gap', s['measured_gap_mm'], s['possession'], '|', s['possession_basis'][:110])\n    if r is not None:\n        fb = r.get('feedback') or {}\n        print('    ', r.get('outcome'), (r.get('reason') or '')[:170], '| lost' if fb.get('lost') else '',\n              '| grasp_missed' if fb.get('grasp_missed') else '', [e.get('result') for e in fb.get('gripper_events', [])])\nB, JAW = np.array([0.4763, -0.1124]), np.array([-0.995, 0.1, 0.0])\nr = robot.execute(grp(pose([*B, 0.12], JAW))); show('above the banana', r)\nfor attempt in range(2):\n    r = robot.execute(grp(pose([*B, 0.058], JAW), close30)); show(f'edge grasp {attempt}', r)\n    if obs.state()['state']['right']['possession'] != 'holding':\n        break\n    r = robot.execute(grp(pose([*B + [0.0, 0.10], 0.25], JAW))); show('fast lift and swing', r)\n    lost = (r.get('feedback') or {}).get('lost')\n    print('     LOST REFLEX:', lost)\n    if lost:\n        break\n    r = robot.execute(grp(pose([*B, 0.06], JAW), open_after)); show('put down and opened', r)\n    r = robot.execute(grp(pose([*B, 0.12], JAW))); show('up', r)"
+   }
+  ],
+  [
+   "end_attempt",
+   {
+    "outcome": "abandoned",
+    "basis": "irrecoverable_state",
+    "reason": "Scripted gripper-reading probe finished.",
+    "recovery_attempts": [
+     "none: a scripted check of the finger reading and its reflexes"
+    ]
+   }
+  ]
+ ]
+]

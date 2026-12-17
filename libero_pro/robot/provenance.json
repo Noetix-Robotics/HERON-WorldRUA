@@ -1,0 +1,25 @@
+{
+ "robot": "Franka Emika Panda + PandaGripper (robosuite 1.5.2 MuJoCo model, shared by LIBERO-Pro and RoboCasa 365)",
+ "measured_date": "2026-12-10",
+ "sources": [
+  "robosuite/models/assets/robots/panda/robot.xml (joint origins, limits, right_hand mount 0 0 0.1065 quat 0.924 0 0 -0.383, eye_in_hand camera 0.05 0 0 quat 0 0.707108 0.707108 0 fovy 75)",
+  "robosuite/models/assets/grippers/panda_gripper.xml (eef grip_site 0 0 0.097, finger slides 0..0.040 m, pad collision boxes size 0.008 0.004 0.008 at z=0.0934 m, finger mesh tip z=0.1063 m)",
+  "cuRobo franka.yml arm link collision spheres (base_link, panda_link1..7)"
+ ],
+ "constants": {
+  "flange_link": "panda_hand_link",
+  "grasp_offset_m": 0.097,
+  "fingertip_reach_m": 0.0093,
+  "distal_pad_center_local_m": [
+   -0.0036,
+   0.0,
+   0.0
+  ],
+  "finger_slide_range_m": [
+   0.0005,
+   0.04
+  ],
+  "finger_face_offset_m": -0.0005,
+  "max_open_gap_mm": 79.0
+ }
+}

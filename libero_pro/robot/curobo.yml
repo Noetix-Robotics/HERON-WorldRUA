@@ -1,0 +1,379 @@
+# cuRobo configuration of Franka Emika Panda + PandaGripper (robosuite MuJoCo).
+robot_cfg:
+  kinematics:
+    format_version: 2.0
+    urdf_path: franka_panda_gripper.urdf
+    asset_root_path: .
+    base_link: base_link
+    tool_frames:
+    - panda_hand_link
+    collision_link_names:
+    - base_link
+    - panda_link1
+    - panda_link2
+    - panda_link3
+    - panda_link4
+    - panda_link5
+    - panda_link6
+    - panda_link7
+    - panda_hand_link
+    - panda_p0_finger
+    - panda_p1_finger
+    collision_spheres:
+      base_link:
+      - center:
+        - 0.0
+        - 0.0
+        - 0.085
+        radius: 0.03
+      - center:
+        - -0.1
+        - -0.0
+        - 0.085
+        radius: 0.03
+      panda_link1:
+      - center:
+        - 0.0
+        - -0.08
+        - 0.0
+        radius: 0.055
+      - center:
+        - 0.0
+        - -0.03
+        - 0.0
+        radius: 0.06
+      - center:
+        - 0.0
+        - 0.0
+        - -0.12
+        radius: 0.06
+      - center:
+        - 0.0
+        - 0.0
+        - -0.17
+        radius: 0.06
+      panda_link2:
+      - center:
+        - 0.0
+        - 0.0
+        - 0.03
+        radius: 0.055
+      - center:
+        - 0.0
+        - 0.0
+        - 0.08
+        radius: 0.055
+      - center:
+        - 0.0
+        - -0.12
+        - 0.0
+        radius: 0.055
+      - center:
+        - 0.0
+        - -0.17
+        - 0.0
+        radius: 0.055
+      panda_link3:
+      - center:
+        - 0.0
+        - 0.0
+        - -0.06
+        radius: 0.05
+      - center:
+        - 0.0
+        - 0.0
+        - -0.1
+        radius: 0.06
+      - center:
+        - 0.08
+        - 0.06
+        - 0.0
+        radius: 0.052
+      - center:
+        - 0.08
+        - 0.02
+        - 0.0
+        radius: 0.052
+      panda_link4:
+      - center:
+        - 0.0
+        - 0.0
+        - 0.02
+        radius: 0.052
+      - center:
+        - 0.0
+        - 0.0
+        - 0.06
+        radius: 0.052
+      - center:
+        - -0.08
+        - 0.095
+        - 0.0
+        radius: 0.055
+      - center:
+        - -0.08
+        - 0.06
+        - 0.0
+        radius: 0.052
+      panda_link5:
+      - center:
+        - 0.0
+        - 0.03
+        - 0.0
+        radius: 0.05
+      - center:
+        - 0.0
+        - 0.082
+        - 0.0
+        radius: 0.05
+      - center:
+        - 0.0
+        - 0.0
+        - -0.22
+        radius: 0.05
+      - center:
+        - 0.0
+        - 0.052
+        - -0.18
+        radius: 0.04
+      - center:
+        - 0.01
+        - 0.08
+        - -0.14
+        radius: 0.022
+      - center:
+        - 0.01
+        - 0.085
+        - -0.11
+        radius: 0.022
+      - center:
+        - 0.01
+        - 0.09
+        - -0.08
+        radius: 0.022
+      - center:
+        - 0.01
+        - 0.095
+        - -0.05
+        radius: 0.022
+      - center:
+        - -0.01
+        - 0.08
+        - -0.14
+        radius: 0.022
+      - center:
+        - -0.01
+        - 0.085
+        - -0.11
+        radius: 0.022
+      - center:
+        - -0.01
+        - 0.09
+        - -0.08
+        radius: 0.022
+      - center:
+        - -0.01
+        - 0.095
+        - -0.05
+        radius: 0.022
+      - center:
+        - 0.0
+        - -0.009
+        - 0.0
+        radius: 0.05
+      panda_link6:
+      - center:
+        - 0.085
+        - 0.035
+        - 0.0
+        radius: 0.045
+      - center:
+        - 0.085
+        - 0.0
+        - 0.0
+        radius: 0.045
+      - center:
+        - 0.085
+        - -0.015
+        - 0.0
+        radius: 0.045
+      panda_link7:
+      - center:
+        - 0.0
+        - 0.0
+        - 0.07
+        radius: 0.045
+      - center:
+        - 0.02
+        - 0.04
+        - 0.08
+        radius: 0.024
+      - center:
+        - 0.04
+        - 0.02
+        - 0.08
+        radius: 0.024
+      - center:
+        - 0.04
+        - 0.06
+        - 0.085
+        radius: 0.02
+      - center:
+        - 0.06
+        - 0.04
+        - 0.085
+        radius: 0.02
+      panda_hand_link:
+      - center:
+        - 0.025
+        - -0.07
+        - 0.0
+        radius: 0.032
+      - center:
+        - 0.025
+        - -0.035
+        - 0.0
+        radius: 0.032
+      - center:
+        - 0.025
+        - 0.0
+        - 0.0
+        radius: 0.034
+      - center:
+        - 0.025
+        - 0.035
+        - 0.0
+        radius: 0.032
+      - center:
+        - 0.025
+        - 0.07
+        - 0.0
+        radius: 0.032
+      panda_p0_finger:
+      - center:
+        - 0.066
+        - -0.011
+        - 0.0
+        radius: 0.011
+      - center:
+        - 0.081
+        - -0.011
+        - 0.0
+        radius: 0.011
+      - center:
+        - 0.095
+        - -0.011
+        - 0.0
+        radius: 0.011
+      panda_p1_finger:
+      - center:
+        - 0.066
+        - 0.011
+        - 0.0
+        radius: 0.011
+      - center:
+        - 0.081
+        - 0.011
+        - 0.0
+        radius: 0.011
+      - center:
+        - 0.095
+        - 0.011
+        - 0.0
+        radius: 0.011
+    collision_sphere_buffer: 0.0
+    self_collision_ignore:
+      base_link:
+      - panda_link1
+      - panda_link2
+      panda_link1:
+      - panda_link2
+      - panda_link3
+      - panda_link4
+      panda_link2:
+      - panda_link3
+      - panda_link4
+      panda_link3:
+      - panda_link4
+      - panda_link6
+      panda_link4:
+      - panda_link5
+      - panda_link6
+      - panda_link7
+      panda_link5:
+      - panda_link6
+      - panda_link7
+      - panda_hand_link
+      - panda_p0_finger
+      - panda_p1_finger
+      panda_link6:
+      - panda_link7
+      - panda_hand_link
+      - panda_p0_finger
+      - panda_p1_finger
+      panda_link7:
+      - panda_hand_link
+      - panda_p0_finger
+      - panda_p1_finger
+      panda_hand_link:
+      - panda_p0_finger
+      - panda_p1_finger
+      panda_p0_finger:
+      - panda_p1_finger
+    self_collision_buffer:
+      base_link: 0.1
+      panda_link1: 0.05
+      panda_link2: 0.0
+      panda_link3: 0.0
+      panda_link4: 0.0
+      panda_link5: 0.0
+      panda_link6: 0.0
+      panda_link7: 0.0
+      panda_hand_link: 0.0
+      panda_p0_finger: 0.0
+      panda_p1_finger: 0.0
+    lock_joints:
+      panda_p0_slide: 0.04
+      panda_p1_slide: 0.04
+    mesh_link_names: []
+    use_global_cumul: true
+    cspace:
+      joint_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      default_joint_position:
+      - 0.0
+      - -0.161037
+      - 0.0
+      - -2.444597
+      - 0.0
+      - 2.226752
+      - 0.785398
+      cspace_distance_weight:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      null_space_weight:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      max_acceleration: 15.0
+      max_jerk: 500.0
+planner:
+  frame_bias:
+  - 0.0
+  - 0.0
+  - 0.0

@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!-- RoboVoLo's robot (RoboLab DROID setup) as WorldRUA computes with it: a Franka Panda arm with a Robotiq 2F-85
+     gripper on a 18.2 mm adapter. Kinematics only (no meshes).
+     Arm joints and limits: cuRobo's franka_panda.urdf (joint origins), limits equal to the simulated arm's
+     (RoboLab joint_pos_limits, probe 2026-11-13). The gripper: robotiq_base_link is the Robotiq base link whose pose
+     RoboLab reports as ee_pos / ee_quat; its x axis points from the hand to the fingertips and its y axis from the
+     right inner finger to the left inner finger (measured, see provenance.json). The two finger slides are
+     prismatic stand-ins for the Robotiq linkage: the slide value s puts the finger's inner pad face at
+     y = -(s + 0.0004) (p0, right inner finger) and +(s + 0.0004) (p1, left inner finger); fully open s = 0.0421
+     (85.0 mm between the pads). The real fingers also move 13.6 mm toward the tips as they close fully. -->
+<robot name="franka_robotiq_2f_85">
+  <link name="base_link"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <link name="panda_link0"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_fixed" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="panda_link0"/>
+  </joint>
+  <link name="panda_link1"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint1" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.333"/>
+    <parent link="panda_link0"/>
+    <child link="panda_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="87" lower="-2.8973" upper="2.8973" velocity="2.1750"/>
+  </joint>
+  <link name="panda_link2"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint2" type="revolute">
+    <origin rpy="-1.57079632679 0 0" xyz="0 0 0"/>
+    <parent link="panda_link1"/>
+    <child link="panda_link2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="87" lower="-1.7628" upper="1.7628" velocity="2.1750"/>
+  </joint>
+  <link name="panda_link3"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint3" type="revolute">
+    <origin rpy="1.57079632679 0 0" xyz="0 -0.316 0"/>
+    <parent link="panda_link2"/>
+    <child link="panda_link3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="87" lower="-2.8973" upper="2.8973" velocity="2.1750"/>
+  </joint>
+  <link name="panda_link4"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint4" type="revolute">
+    <origin rpy="1.57079632679 0 0" xyz="0.0825 0 0"/>
+    <parent link="panda_link3"/>
+    <child link="panda_link4"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="87" lower="-3.0718" upper="-0.0698" velocity="2.1750"/>
+  </joint>
+  <link name="panda_link5"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint5" type="revolute">
+    <origin rpy="-1.57079632679 0 0" xyz="-0.0825 0.384 0"/>
+    <parent link="panda_link4"/>
+    <child link="panda_link5"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="12" lower="-2.8973" upper="2.8973" velocity="2.6100"/>
+  </joint>
+  <link name="panda_link6"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint6" type="revolute">
+    <origin rpy="1.57079632679 0 0" xyz="0 0 0"/>
+    <parent link="panda_link5"/>
+    <child link="panda_link6"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="12" lower="-0.0175" upper="3.7525" velocity="2.6100"/>
+  </joint>
+  <link name="panda_link7"><inertial><mass value="1"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial></link>
+  <joint name="panda_joint7" type="revolute">
+    <origin rpy="1.57079632679 0 0" xyz="0.088 0 0"/>
+    <parent link="panda_link6"/>
+    <child link="panda_link7"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="12" lower="-2.8973" upper="2.8973" velocity="2.6100"/>
+  </joint>
+  <link name="panda_link8"><inertial><mass value="0.1"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial></link>
+  <joint name="panda_joint8" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.107"/>
+    <parent link="panda_link7"/>
+    <child link="panda_link8"/>
+  </joint>
+  <link name="robotiq_base_link"><inertial><mass value="0.1"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial></link>
+  <joint name="robotiq_mount" type="fixed">
+    <origin rpy="3.14159265359 -1.57079632679 0" xyz="0 0 0.018174"/>
+    <parent link="panda_link8"/>
+    <child link="robotiq_base_link"/>
+  </joint>
+  <link name="robotiq_p0_finger"><inertial><mass value="0.01"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial></link>
+  <joint name="robotiq_p0_slide" type="prismatic">
+    <origin rpy="0 0 0" xyz="0 -0.0004 0"/>
+    <parent link="robotiq_base_link"/>
+    <child link="robotiq_p0_finger"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="20" lower="-0.0004" upper="0.0421" velocity="0.2"/>
+  </joint>
+  <link name="robotiq_p1_finger"><inertial><mass value="0.01"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial></link>
+  <joint name="robotiq_p1_slide" type="prismatic">
+    <origin rpy="0 0 0" xyz="0 0.0004 0"/>
+    <parent link="robotiq_base_link"/>
+    <child link="robotiq_p1_finger"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="20" lower="-0.0004" upper="0.0421" velocity="0.2"/>
+  </joint>
+</robot>
